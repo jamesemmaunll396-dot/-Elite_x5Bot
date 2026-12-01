@@ -13,8 +13,8 @@ logger = logging.getLogger(__name__)
 
 # --- CONFIGURATION ---
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN_HERE")
-DM_LINK = "https://wa.me/601167662623"
-CHANNEL_LINK = "https://www.whatsapp.com/channel/0029VbEh5Db4dTnD6HHeAx3s"
+DM_LINK = "https://t.me/xuan2814"
+CHANNEL_LINK = "https://t.me/SDHDZH"
 
 WELCOME_TEXT = (
     "This channel changed my financial story! It helped me pay my debts, and you can join us to learn Forex and Gold trading and work towards improving your financial situation.\n\n"
@@ -24,10 +24,10 @@ WELCOME_TEXT = (
 # Make sure these image names match EXACTLY what you uploaded to GitHub
 REMINDER_IMAGES = [
     "photo_5798462302557245955_x.jpg",
-    "photo_5798462302557245956_x.jpg",
-    "photo_5798462302557245957_x.jpg",
-    "photo_5798462302557245959_x.jpg",
-    "photo_5798462302557245960_w.jpg"
+    "photo_5798462302557245955_x.jpg",
+    "photo_5798462302557245955_x.jpg",
+    "photo_5798462302557245955_x.jpg",
+    "photo_5798462302557245955_x.jpg"
 ]
 
 # --- DATABASE SETUP ---
