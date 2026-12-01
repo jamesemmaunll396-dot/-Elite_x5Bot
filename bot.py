@@ -2,7 +2,7 @@ import os
 import sqlite3
 import asyncio
 import logging
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, InputFile
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, ContextTypes
 
 # Enable logging
@@ -21,13 +21,13 @@ WELCOME_TEXT = (
     "🔥 Welcome to our Forex & Gold Trading Community!"
 )
 
-# List of images to rotate every 3 hours
+# Make sure these image names match EXACTLY what you uploaded to GitHub
 REMINDER_IMAGES = [
-    "images/reminder1.jpg",
-    "images/reminder2.jpg",
-    "images/reminder3.jpg",
-    "images/reminder4.jpg",
-    "images/reminder5.jpg"
+    "photo_5798462302557245955_x.jpg",
+    "photo_5798462302557245956_x.jpg",
+    "photo_5798462302557245957_x.jpg",
+    "photo_5798462302557245959_x.jpg",
+    "photo_5798462302557245960_w.jpg"
 ]
 
 # --- DATABASE SETUP ---
@@ -78,11 +78,22 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     add_user(user_id)
     
-    # Send Welcome Message with the first image
-    with open("images/welcome.jpg", "rb") as photo:
-        await update.message.reply_photo(
-            photo=photo,
-            caption=WELCOME_TEXT,
+    # Send Welcome Message with the first image (The Orange one)
+    # IMPORTANT: Make sure your orange image is named "This Channel Pay My Depth.png"
+    image_path = "This Channel Pay My Depth.png"
+    
+    try:
+        with open(image_path, "rb") as photo:
+            await update.message.reply_photo(
+                photo=photo,
+                caption=WELCOME_TEXT,
+                reply_markup=get_buttons()
+            )
+    except Exception as e:
+        # If image fails, send text so the bot doesn't look dead
+        logger.error(f"Error sending welcome image: {e}")
+        await update.message.reply_text(
+            text=WELCOME_TEXT,
             reply_markup=get_buttons()
         )
 
@@ -119,6 +130,10 @@ async def reminder_loop(app: Application):
         await asyncio.sleep(3 * 60 * 60)
 
 async def post_init(app: Application):
+    # CRITICAL FIX: Delete any old webhooks that might be blocking the bot
+    await app.bot.delete_webhook(drop_pending_updates=True)
+    logger.info("Webhook cleared. Starting background reminder task...")
+    
     # Start the background loop when the bot starts
     asyncio.create_task(reminder_loop(app))
 
