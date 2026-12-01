@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 # --- CONFIGURATION ---
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN_HERE")
+
+# UPDATED TELEGRAM LINKS HERE
 DM_LINK = "https://t.me/xuan2814"
 CHANNEL_LINK = "https://t.me/SDHDZH"
 
@@ -24,10 +26,10 @@ WELCOME_TEXT = (
 # Make sure these image names match EXACTLY what you uploaded to GitHub
 REMINDER_IMAGES = [
     "photo_5798462302557245955_x.jpg",
-    "photo_5798462302557245955_x.jpg",
-    "photo_5798462302557245955_x.jpg",
-    "photo_5798462302557245955_x.jpg",
-    "photo_5798462302557245955_x.jpg"
+    "photo_5798462302557245956_x.jpg",
+    "photo_5798462302557245957_x.jpg",
+    "photo_5798462302557245959_x.jpg",
+    "photo_5798462302557245960_w.jpg"
 ]
 
 # --- DATABASE SETUP ---
